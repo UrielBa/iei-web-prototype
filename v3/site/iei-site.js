@@ -202,7 +202,7 @@ function insights(){
   $$('[data-live="star"]').forEach(function(el){el.textContent=star});
   var br=function(h,t){return '<p class="s-bridge"><a href="'+h+'">'+esc(t)+' <span aria-hidden="true">→</span></a></p>'};
   var ev=[m4+br('#explore&tab=country','See social progress and environmental context in any country profile'),s2+br('#case-studies','See examples of these models in the case studies'),s3+br('#explore&tab=country','Compare enabling conditions and behaviour by country'),s4+br('#explore','See where every country stands')];
-  $$('.s-find').forEach(function(f,i){var h=$('.s-evid',f);if(h)h.innerHTML='<div class="s-evid-in"><p class="s-evid-t">In the data</p>'+ev[i]+'</div>'});
+  $$('.s-find').forEach(function(f,i){var h=$('.s-evid',f);if(h&&ev[i])h.innerHTML='<div class="s-evid-in"><p class="s-evid-t">In the data</p>'+ev[i]+'</div>'});
   // country tooltip on the insight dots: flag, name, values; tap pins it with a link to the profile
   (function(){
     var T=function(x){return window.IEI_T?window.IEI_T(x):x},byId={};C.forEach(function(c){byId[c.id]=c});
