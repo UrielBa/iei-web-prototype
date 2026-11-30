@@ -4,6 +4,14 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
+  /* nav links: reserve the bold width so the active state never shifts the layout */
+  (function () {
+    var setT = function () { $$('.s-nav .s-link').forEach(function (a) { var t = a.textContent.trim(); if (a.getAttribute('data-t') !== t) a.setAttribute('data-t', t); }); };
+    setT();
+    var ul = document.getElementById('sLinks');
+    if (ul && window.MutationObserver) new MutationObserver(setT).observe(ul, { childList: true, characterData: true, subtree: true });
+  })();
+
   /* reading-progress bar under the header */
   var nav = document.querySelector('.s-nav');
   if (nav) {

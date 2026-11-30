@@ -759,3 +759,34 @@ a.cs-go,.cs-go,.cs-card h3,.cs-card h3 a{color:var(--v-navy) !important}
 .s-benefits{list-style:none;margin:0;padding:0;border-top:1px solid var(--v-ruled)}
 .s-benefits li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--v-ruled);font:400 15px/1.5 "Urbanist",sans-serif;color:var(--v-mutd)}
 .s-benefits li::before{content:"";position:absolute;left:0;top:20px;width:10px;height:2px;background:#fff}
+/* ===== 30 Nov · Overview round 3 ===== */
+/* 1 · logo: one size, header never resizes */
+body .s-nav .s-wrap{transition:none !important}
+body .s-nav.is-stuck .s-wrap{height:68px !important}
+body .s-nav .s-brand img,body .s-nav.is-stuck .s-brand img{height:44px !important;width:auto !important;transition:none !important}
+/* 2 · no section diamonds; nav: active = bold, others regular (no underline, no width shift) */
+body .s-rail{display:none !important}
+body .s-nav .s-links .s-link{font-weight:400 !important;box-shadow:none !important;display:inline-flex;flex-direction:column;align-items:center}
+body .s-nav .s-links .s-link::after{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden;pointer-events:none;user-select:none}
+body .s-nav .s-links .s-link.is-active{font-weight:700 !important;box-shadow:none !important;background:none !important}
+body .s-nav .s-links .s-link:hover{font-weight:400 !important}
+body .s-nav .s-links .s-link.is-active:hover{font-weight:700 !important}
+@media (max-width:991px){body .s-nav .s-links .s-link{align-items:flex-start}}
+/* 3 · one title size across the Overview (and Case studies); lede a touch smaller */
+body .s-hero h1,body .s-use h2,body .s-snap h2,body .s-ins h2,body .s-nextb h2,body .s-xhead h2,body .s-cases h2{font-size:clamp(40px,5.4vw,72px) !important;line-height:1.04 !important;letter-spacing:-.03em !important;font-weight:300 !important}
+body .s-hero h1 em,body .s-use h2 em,body .s-snap h2 em,body .s-ins h2 em,body .s-nextb h2 em,body .s-xhead h2 em,body .s-cases h2 em{font-style:italic !important;font-weight:600 !important}
+body .s-lede-big{font:400 clamp(16px,1.2vw,18px)/1.55 "Urbanist",sans-serif !important}
+/* 4 · definition: breathing room below */
+body .s-def{padding-bottom:96px !important}
+/* 5 · overview map: white ground, no dark country outline */
+body .s-snap-map{background:#fff !important;padding:0 !important}
+body .s-sm-o{fill:#E6E6E6;stroke:#fff;stroke-width:.4}
+body .s-sm-c{stroke:#fff;stroke-opacity:1;stroke-width:.4}
+body .s-sm-c:hover,body .s-sm-c:focus-visible{stroke:#0F1428;stroke-width:1.2;stroke-opacity:1}
+/* 6 · key messages: grey ground, rows use the full width (number | title | text) */
+body .s-ins{background:#F0F0F0 !important}
+body .s-ins .s-find-grid.s-find-4 .s-find{grid-template-columns:64px minmax(0,5fr) minmax(0,7fr) !important;column-gap:40px !important;align-items:start}
+body .s-ins .s-find-grid.s-find-4 .s-find h3{grid-column:2 !important;grid-row:1 !important;max-width:none !important;margin:0 !important}
+body .s-ins .s-find-grid.s-find-4 .s-find>p{grid-column:3 !important;grid-row:1 !important;max-width:none !important;margin:0 !important}
+@media (max-width:991px){body .s-ins .s-find-grid.s-find-4 .s-find{grid-template-columns:48px minmax(0,1fr) !important;column-gap:20px !important}
+body .s-ins .s-find-grid.s-find-4 .s-find>p{grid-column:2 !important;grid-row:2 !important;margin-top:12px !important}}
