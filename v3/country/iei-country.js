@@ -177,10 +177,11 @@
   }
 
   /* ---------- report ---------- */
-  function heatColour(v) {
+  function heatColour(v, acc) {
     if (v == null) return null;
+    var h = String(acc || '#6478FF').replace('#', ''), rgb = [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); });
     var t = 0.06 + 0.94 * Math.max(0, Math.min(1, v / 100)), m = function (x) { return Math.round(255 + (x - 255) * t); };
-    return { bg: 'rgb(' + m(100) + ',' + m(120) + ',' + m(255) + ')', fg: '#0F1428' };
+    return { bg: 'rgb(' + m(rgb[0]) + ',' + m(rgb[1]) + ',' + m(rgb[2]) + ')', fg: '#0F1428' };
   }
   function peerCard(c, bn, drivers, closest) {
     if (state.peerFor !== c.id) { state.peerFor = c.id; state.peers = closest.slice(0, 4).map(function (p) { return p.c.id; }); }
@@ -209,7 +210,7 @@
       if (x.head) return '<tr class="ic-ghead"><th scope="colgroup" colspan="' + (ncols + 1) + '"><span class="ic-did" style="--a:' + x.acc + '">' + x.id + '</span> ' + esc(x.lab) + '</th></tr>';
       var pv = P.map(function (p) { return x.get(p); }), pavg = avg(pv, function (v) { return v; });
       var cells = cols.map(function (y, j) {
-        var v = x.get(y), hc = heatColour(v);
+        var v = x.get(y), hc = heatColour(v, x.acc);
         return v == null ? '<td class="ic-hv na"><span class="ic-na">No data</span></td>' : '<td class="ic-hv' + (j === 0 ? ' me' : '') + '" style="background:' + hc.bg + ';color:' + hc.fg + '">' + v + '</td>';
       }).join('');
       var mine = x.get(c), dd = (mine == null || x.ref == null) ? null : Math.round(mine - x.ref);
@@ -226,7 +227,7 @@
       [['region', 'Same region'], ['income', 'Same income group'], ['closest', 'Closest profile'], ['clear', 'Clear']].map(function (o) { return '<button type="button" class="ic-qp" data-qp="' + o[0] + '">' + o[1] + '</button>'; }).join('') +
       (P.length < 5 ? '<label class="ic-field ic-add"><span class="ic-sr">Add a country</span><select class="ic-padd"><option value="">Add a country…</option>' + opts.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></label>' : '') + '</div>' +
       '<div class="ic-tscroll"><table class="ic-heat"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
-      '<p class="ic-note">A stronger shade means a higher ' + (lvl === 'lever' ? 'lever' : lvl === 'driver' ? 'driver' : 'indicator') + ' score' + (lvl === 'indicator' ? ' (35 scored indicators; leading-edge models are not scored)' : '') + '. “Higher” / “Lower” mark a difference of 5 points or more from ' + esc(bn.short) + '; the 5-point threshold is illustrative, not a methodological cut-off.</p></div>';
+      '<p class="ic-note">A stronger shade of each lever’s colour means a higher ' + (lvl === 'lever' ? 'lever' : lvl === 'driver' ? 'driver' : 'indicator') + ' score' + (lvl === 'indicator' ? ' (35 scored indicators; leading-edge models are not scored)' : '') + '. “Higher” / “Lower” mark a difference of 5 points or more from ' + esc(bn.short) + '; the 5-point threshold is illustrative, not a methodological cut-off.</p></div>';
   }
   function csvDownload() {
     var c = byId[state.sel], bn = benchFor(c), P = state.peers.map(function (id) { return byId[id]; }).filter(Boolean);
