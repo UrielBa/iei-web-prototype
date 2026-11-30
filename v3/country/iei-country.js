@@ -43,7 +43,7 @@
   var incomes = ['High Income', 'Upper Middle Income', 'Lower Middle Income', 'Low Income'].filter(function (i) { return C.some(function (c) { return c.income === i; }); });
   var H0 = window.IEI_HASH ? window.IEI_HASH.get() : {};
   var fromHash = (H0.country || '').toUpperCase();
-  var state = { sel: byId[fromHash] ? fromHash : (byId.ARG ? 'ARG' : C[0].id), bench: 'income', benchId: '', sort: 'lever', peers: [], peerFor: '', plevel: 'driver', acc: {}, open: {}, q: '', tier: '', region: '', income: '' };
+  var state = { sel: byId[fromHash] ? fromHash : (byId.ARG ? 'ARG' : C[0].id), bench: 'none', benchId: '', sort: 'lever', peers: [], peerFor: '', plevel: 'driver', acc: {}, open: {}, q: '', tier: '', region: '', income: '' };
   if (['income', 'tier', 'region', 'all', 'country', 'none'].indexOf(H0.cmp) >= 0) state.bench = H0.cmp;
   if (H0.vs && byId[H0.vs.toUpperCase()]) { state.bench = 'country'; state.benchId = H0.vs.toUpperCase(); }
   if (H0.open === 'all') DID.forEach(function (d) { state.open[d] = true; });
@@ -53,7 +53,7 @@
     if (!window.IEI_HASH || (!armed && !force)) return;
     armed = true;
     var open = DID.filter(function (d) { return state.open[d]; });
-    window.IEI_HASH.set({ country: state.sel, cmp: state.bench === 'income' || state.bench === 'country' ? '' : state.bench, vs: state.bench === 'country' ? state.benchId : '', open: open.length && open.length < DID.length ? open.join(',') : (open.length === DID.length ? 'all' : '') });
+    window.IEI_HASH.set({ country: state.sel, cmp: state.bench === 'none' || state.bench === 'country' ? '' : state.bench, vs: state.bench === 'country' ? state.benchId : '', open: open.length && open.length < DID.length ? open.join(',') : (open.length === DID.length ? 'all' : '') });
   }
 
   function filtered() {
